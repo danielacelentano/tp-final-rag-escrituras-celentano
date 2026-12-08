@@ -15,11 +15,12 @@ Para cargar una escritura en el SIE (y armar el índice anual) hay que encontrar
 |---|---|---|
 | Preparación | `01_Ingesta_Escrituras` | Lee los .docx (párrafos y tablas) y los pasa a texto + tabla |
 | Preparación | `02_Entidades_Escrituras` | Reconoce entidades con expresiones regulares (datos de la escritura, actos, sujetos, inmueble) |
+| Preparación | `03_EDA_Escrituras` | Describe el dataset: tokens por escritura y por tipo de acto |
 | Preparación | `04_Metadatos_Escrituras` | Arma una ficha JSON por escritura |
 | Chunkeado y búsqueda | `05_Chunks_y_Retrieval` | Chunks de 150 palabras con solape de 25; embeddings `intfloat/multilingual-e5-small`; índice FAISS; K = 3 |
 | Generación y evaluación | `06_Generacion_y_Metricas` | Gemini (temperatura 0), golden set de 10 preguntas, 4 métricas, demo en chat |
 
-El EDA del dataset (notebook `03`, distribución de tokens por tipo de escritura) justifica el tamaño de chunk; agregarlo a `notebooks/` antes de entregar.
+El EDA del dataset (notebook `03_…`, distribución de tokens por tipo de escritura) justifica el tamaño de chunk.
 
 ## Las 4 versiones comparadas
 
