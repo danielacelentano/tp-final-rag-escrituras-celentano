@@ -59,4 +59,4 @@ Python 3.13 · sentence-transformers 5.7.0 · faiss-cpu 1.16.0 · google-genai 2
 
 ## Documentación
 
-El informe técnico y la presentación del Demo Day se entregan por separado.
+Documentación: ver Informe_Tecnico_TP_Final.pdf y Demo_Day_TP_Final.pdf
