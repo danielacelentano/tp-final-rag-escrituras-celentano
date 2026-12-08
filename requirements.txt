@@ -1,0 +1,11 @@
+# Versiones con las que se corrieron los notebooks (Colab CPU, noviembre 2026)
+sentence-transformers==5.7.0
+faiss-cpu==1.16.0
+google-genai==2.12.1
+pandas==2.2.3
+numpy==2.4.6
+matplotlib==3.10.0
+openpyxl==3.1.5
+python-docx
+scikit-learn
+ipywidgets
