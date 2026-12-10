@@ -1,11 +1,10 @@
 # RAG sobre escrituras públicas: extracción de datos para el SIE
 
 Trabajo final de la **Diplomatura en Inteligencia Artificial – FIUBA** (Facultad de Ingeniería, UBA).
-Autora: Daniela Celentano – Escribana, Registro 2044 (CABA).
 
 ## ¿Qué problema resuelve?
 
-Para cargar una escritura en el SIE (y armar el índice anual) hay que encontrar datos puntuales (partes, actos, inmueble, partida, montos, sellos, folio, fecha) dentro de documentos Word de muchas páginas. Este proyecto arma un sistema **RAG** (búsqueda + generación) que responde esas preguntas sobre un conjunto de 42 escrituras y permite generar un PDF seleccionable con los datos a cargar.
+En CABA hay que cargar las escritura públicas en SIE (Sistema Integrado de Escrituras) mensualmente y, para ello, hay que encontrar datos puntuales (partes, actos, inmueble, montos, datos de la escritura) dentro de documentos .docx de varias páginas. Este proyecto arma un sistema **RAG** (Retrieval-Augmented Generation) que responde esas preguntas sobre un conjunto de 42 escrituras.
 
 ## Arquitectura
 
@@ -18,9 +17,8 @@ Para cargar una escritura en el SIE (y armar el índice anual) hay que encontrar
 | Preparación | `03_EDA_Escrituras` | Describe el dataset: tokens por escritura y por tipo de acto |
 | Preparación | `04_Metadatos_Escrituras` | Arma una ficha JSON por escritura |
 | Chunkeado y búsqueda | `05_Chunks_y_Retrieval` | Chunks de 150 palabras con solape de 25; embeddings `intfloat/multilingual-e5-small`; índice FAISS; K = 3 |
-| Generación y evaluación | `06_Generacion_y_Metricas` | Gemini (temperatura 0), golden set de 10 preguntas, 4 métricas, demo en chat |
+| Generación y evaluación | `06_Generacion_y_Metricas` | Gemini 3.5 flash (temperatura 0), golden set, 4 métricas, demo en chat |
 
-El EDA del dataset (notebook `03_…`, distribución de tokens por tipo de escritura) justifica el tamaño de chunk.
 
 ## Las 4 versiones comparadas
 
@@ -47,12 +45,12 @@ Latencia ≈ 2,2 s por respuesta (búsqueda ≈ 0,17 s; generación ≈ 2 s). Co
 ## Cómo correrlo
 
 1. Instalar dependencias: `pip install -r requirements.txt` (o correr los notebooks en Google Colab).
-2. Poner los .docx propios en `escrituras_docx/` y correr los notebooks en orden: 01 → 02 → 04 → 05 → 06.
+2. Poner los .docx propios en `escrituras_docx/` y correr los notebooks en orden: 01 → 02 → 03 → 04 → 05 → 06.
 3. **Clave de la API:** el notebook 06 lee `GEMINI_API_KEY` desde los *Secretos* de Colab o desde la variable de entorno. **Nunca se escribe en el código.**
 
 ## Privacidad
 
-Las escrituras contienen datos personales de terceros (Ley 25.326) y están bajo secreto profesional. **Este repositorio no incluye escrituras ni archivos derivados** (ver `data/README.md` y `.gitignore`). En los notebooks se reemplazaron los apellidos reales por apellidos ficticios y se borraron las salidas. Antes de enviar texto a la API se enmascaran DNI y CUIT.
+Las escrituras contienen datos personales de terceros (Ley 25.326). **Este repositorio no incluye escrituras ni archivos derivados** (ver `data/README.md` y `.gitignore`). En los notebooks se reemplazaron los apellidos reales por apellidos ficticios y se borraron las salidas. Antes de enviar texto a la API se enmascaran DNI y CUIT.
 
 ## Stack
 
